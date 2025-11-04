@@ -1,0 +1,52 @@
+services:
+  # SR PTV CMS Web Service
+  - type: web
+    name: sr-ptv-cms
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free  # or starter for $7/month
+    healthCheckPath: /login
+    envVars:
+      - key: CMS_SERVER_NAME
+        sync: false
+      - key: MYSQL_HOST
+        fromDatabase:
+          name: sr-ptv-db
+          property: host
+      - key: MYSQL_PORT
+        fromDatabase:
+          name: sr-ptv-db
+          property: port
+      - key: MYSQL_DATABASE
+        fromDatabase:
+          name: sr-ptv-db
+          property: database
+      - key: MYSQL_USER
+        fromDatabase:
+          name: sr-ptv-db
+          property: user
+      - key: MYSQL_PASSWORD
+        fromDatabase:
+          name: sr-ptv-db
+          property: password
+      - key: CMS_DEV_MODE
+        value: false
+      - key: XMR_HOST
+        value: localhost
+      - key: CMS_USAGE_REPORT
+        value: false
+      - key: CMS_SMTP_SERVER
+        sync: false
+      - key: CMS_SMTP_USERNAME
+        sync: false
+      - key: CMS_SMTP_PASSWORD
+        sync: false
+      - key: CMS_SMTP_FROM
+        sync: false
+    autoDeploy: true
+
+databases:
+  # MySQL Database
+  - name: sr-ptv-db
+    databaseName: cms
+    plan: free  # 90 days, then needs upgrade
